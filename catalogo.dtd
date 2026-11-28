@@ -1,0 +1,22 @@
+<!ELEMENT catalogo (producto+)>
+
+<!ELEMENT producto (nombre, material, precio, medidas, descripcion, nota)>
+<!ATTLIST producto
+  id        ID    #REQUIRED
+  categoria (Puertas | Ventanas | Persianas | Gabinetes) #REQUIRED>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT material (#PCDATA)>
+
+<!ELEMENT precio (#PCDATA)>
+<!ATTLIST precio
+  moneda CDATA #REQUIRED
+  unidad CDATA #REQUIRED>
+
+<!ELEMENT medidas (medida+)>
+<!ATTLIST medidas
+  unidad CDATA #REQUIRED>
+
+<!ELEMENT medida (#PCDATA)>
+<!ELEMENT descripcion (#PCDATA)>
+<!ELEMENT nota (#PCDATA)>

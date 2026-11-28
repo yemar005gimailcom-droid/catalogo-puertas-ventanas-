@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de puertas, ventanas, persianas y gabinetes de Puertas y Ventanas Caraballo Espinosa.">
+  <title>Catálogo | Puertas y Ventanas Caraballo Espinosa</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <p class="logo">Puertas y Ventanas Caraballo Espinosa</p>
+    <nav aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="intro" aria-labelledby="titulo-catalogo">
+      <h1 id="titulo-catalogo">Nuestro catálogo</h1>
+      <p>Precios en pesos dominicanos, sin instalación. Todos los trabajos se hacen a la medida.</p>
+    </section>
+
+    <section aria-live="polite">
+      <div id="catalogo-dinamico">
+        <p class="cargando">Cargando catálogo...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Puertas y Ventanas Caraballo Espinosa. Todos los derechos reservados.</p>
+    <p>Sitio desarrollado por Yemar Valerio Espinosa, UCATEBA.</p>
+  </footer>
+
+  <script>
+    // Carga datos.xml y catalogo.xsl, los transforma y muestra el resultado
+    async function cargarCatalogo() {
+      const contenedor = document.getElementById('catalogo-dinamico');
+
+      try {
+        // 1. Descargar los archivos
+        const [respXml, respXsl] = await Promise.all([
+          fetch('datos.xml'),
+          fetch('catalogo.xsl')
+        ]);
+
+        if (!respXml.ok) {
+          throw new Error('No se pudo cargar datos.xml: ' + respXml.status);
+        }
+
+        if (!respXsl.ok) {
+          throw new Error('No se pudo cargar catalogo.xsl: ' + respXsl.status);
+        }
+
+        const textoXml = await respXml.text();
+        const textoXsl = await respXsl.text();
+
+        // 2. Convertir los textos en documentos XML
+        const parser = new DOMParser();
+
+        const xml = parser.parseFromString(textoXml, 'application/xml');
+        const xsl = parser.parseFromString(textoXsl, 'application/xml');
+
+        // 3. Comprobar errores de lectura
+        if (xml.querySelector('parsererror')) {
+          throw new Error('El archivo datos.xml contiene un error de estructura.');
+        }
+
+       const errorXsl = xsl.querySelector('parsererror');
+
+if (errorXsl) {
+  throw new Error('Error real en catalogo.xsl: ' + errorXsl.textContent);
+}
+        // 4. Aplicar la transformación XSLT
+        const procesador = new XSLTProcessor();
+        procesador.importStylesheet(xsl);
+
+        const resultado = procesador.transformToDocument(xml);
+
+        // 5. Comprobar que la transformación produjo un documento válido
+        if (!resultado || !resultado.documentElement) {
+          throw new Error('La transformación XSLT no produjo un documento válido.');
+        }
+
+        // 6. Importar el contenido transformado a la página
+        const contenido = document.importNode(
+          resultado.documentElement,
+          true
+        );
+
+        // 7. Mostrar el catálogo
+        contenedor.innerHTML = '';
+        contenedor.appendChild(contenido);
+
+      } catch (error) {
+        console.error('ERROR DEL CATÁLOGO:', error);
+
+        contenedor.innerHTML =
+          '<p class="error">No se pudo cargar el catálogo. Revisa la consola para conocer el error.</p>';
+      }
+    }
+
+    cargarCatalogo();
+  </script>
+</body>
+</html>

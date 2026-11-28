@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacte a Puertas y Ventanas Caraballo Espinosa para solicitar una cotización.">
+  <title>Contacto | Puertas y Ventanas Caraballo Espinosa</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <p class="logo">Puertas y Ventanas Caraballo Espinosa</p>
+    <nav aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="contact.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section class="intro" aria-labelledby="titulo-contacto">
+      <h1 id="titulo-contacto">Contacto</h1>
+      <p>Escríbanos para pedir una cotización o resolver cualquier duda sobre nuestros productos.</p>
+    </section>
+
+    <div class="contacto-layout">
+
+      <section aria-labelledby="titulo-datos">
+        <h2 id="titulo-datos">Nuestros datos</h2>
+        <article class="tarjeta">
+          <address>
+            <p><strong>Teléfono:</strong> <a href="tel:+18297593248">829-759-3248</a></p>
+            <p><strong>Correo:</strong> <a href="mailto:yemarvalerio@icloud.com">yemarvalerio@icloud.com</a></p>
+            <p><strong>Dirección:</strong> El Peñón, Barahona, República Dominicana</p>
+          </address>
+        </article>
+      </section>
+
+      <section aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Solicite su cotización</h2>
+
+        <form id="formulario" novalidate>
+
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60" autocomplete="name" aria-describedby="error-nombre">
+            <p class="mensaje-error" id="error-nombre" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required autocomplete="email" aria-describedby="error-correo">
+            <p class="mensaje-error" id="error-correo" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" placeholder="829-000-0000" autocomplete="tel" aria-describedby="error-telefono">
+            <p class="mensaje-error" id="error-telefono" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="producto">Producto de interés</label>
+            <select id="producto" name="producto" required aria-describedby="error-producto">
+              <option value="">Seleccione una opción</option>
+              <option value="puertas">Puertas</option>
+              <option value="ventanas">Ventanas</option>
+              <option value="persianas">Persianas</option>
+              <option value="gabinetes">Gabinetes</option>
+            </select>
+            <p class="mensaje-error" id="error-producto" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" maxlength="500" aria-describedby="error-mensaje"></textarea>
+            <p class="mensaje-error" id="error-mensaje" role="alert"></p>
+          </div>
+
+          <div class="campo campo-check">
+            <input type="checkbox" id="acepto" name="acepto" required aria-describedby="error-acepto">
+            <label for="acepto">Acepto que me contacten para responder mi solicitud</label>
+            <p class="mensaje-error" id="error-acepto" role="alert"></p>
+          </div>
+
+          <button type="submit" class="boton">Enviar solicitud</button>
+          <p class="mensaje-exito" id="exito" role="status"></p>
+
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Puertas y Ventanas Caraballo Espinosa. Todos los derechos reservados.</p>
+    <p>Sitio desarrollado por Yemar Valerio Espinosa, UCATEBA.</p>
+  </footer>
+
+  <script>
+    const formulario = document.getElementById('formulario');
+    const exito = document.getElementById('exito');
+
+    // Devuelve el mensaje de error de un campo, o '' si es válido
+    function mensajeDeError(campo) {
+      const v = campo.validity;
+      if (v.valid) return '';
+
+      switch (campo.id) {
+        case 'nombre':
+          if (v.valueMissing) return 'Escriba su nombre.';
+          if (v.tooShort) return 'El nombre debe tener al menos 3 letras.';
+          break;
+        case 'correo':
+          if (v.valueMissing) return 'Escriba su correo electrónico.';
+          if (v.typeMismatch) return 'Escriba un correo válido, por ejemplo nombre@correo.com.';
+          break;
+        case 'telefono':
+          if (v.valueMissing) return 'Escriba su teléfono.';
+          if (v.patternMismatch) return 'Use el formato 829-000-0000 (10 números).';
+          break;
+        case 'producto':
+          return 'Seleccione un producto de interés.';
+        case 'mensaje':
+          if (v.valueMissing) return 'Escriba su mensaje.';
+          if (v.tooShort) return 'El mensaje debe tener al menos 10 caracteres.';
+          break;
+        case 'acepto':
+          return 'Debe aceptar para poder enviar la solicitud.';
+      }
+      return 'Revise este campo.';
+    }
+
+    // Muestra u oculta el error de un campo
+    function validarCampo(campo) {
+      const mensaje = mensajeDeError(campo);
+      const zonaError = document.getElementById('error-' + campo.id);
+      zonaError.textContent = mensaje;
+      campo.classList.toggle('invalido', mensaje !== '');
+      campo.setAttribute('aria-invalid', mensaje !== '' ? 'true' : 'false');
+      return mensaje === '';
+    }
+
+    // Validar cada campo al salir de él
+    formulario.querySelectorAll('input, select, textarea').forEach(function (campo) {
+      campo.addEventListener('blur', function () { validarCampo(campo); });
+      campo.addEventListener('input', function () {
+        if (campo.classList.contains('invalido')) validarCampo(campo);
+      });
+    });
+
+    // Al enviar, validar todo
+    formulario.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      exito.textContent = '';
+
+      let todoValido = true;
+      let primerError = null;
+
+      formulario.querySelectorAll('input, select, textarea').forEach(function (campo) {
+        if (!validarCampo(campo)) {
+          todoValido = false;
+          if (!primerError) primerError = campo;
+        }
+      });
+
+      if (!todoValido) {
+        primerError.focus();
+        return;
+      }
+
+      exito.textContent = 'Gracias, su solicitud fue enviada correctamente. Le responderemos pronto.';
+      formulario.reset();
+    });
+  </script>
+
+</body>
+</html>

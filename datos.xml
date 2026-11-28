@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="catalogo.xsl"?>
+<!DOCTYPE catalogo SYSTEM "catalogo.dtd">
+<catalogo>
+
+  <producto id="P001" categoria="Puertas">
+    <nombre>Puerta de polimetal blanca</nombre>
+    <material>Polimetal, color blanco</material>
+    <precio moneda="DOP" unidad="por puerta">6000</precio>
+    <medidas unidad="cm">
+      <medida>70</medida>
+      <medida>75</medida>
+      <medida>80</medida>
+      <medida>85</medida>
+      <medida>90</medida>
+      <medida>95</medida>
+      <medida>100</medida>
+    </medidas>
+    <descripcion>Puerta de polimetal en acabado blanco, resistente a la humedad y de fácil mantenimiento. Precio sin instalación.</descripcion>
+    <nota>Disponible en cualquiera de las medidas de la lista.</nota>
+  </producto>
+
+  <producto id="P002" categoria="Puertas">
+    <nombre>Puerta de polimetal color caoba</nombre>
+    <material>Polimetal, color caoba</material>
+    <precio moneda="DOP" unidad="por puerta">9000</precio>
+    <medidas unidad="cm">
+      <medida>70</medida>
+      <medida>75</medida>
+      <medida>80</medida>
+      <medida>85</medida>
+      <medida>90</medida>
+      <medida>95</medida>
+      <medida>100</medida>
+    </medidas>
+    <descripcion>Puerta de polimetal con acabado color caoba que imita la madera fina, ideal para habitaciones y salas. Precio sin instalación.</descripcion>
+    <nota>Disponible en cualquiera de las medidas de la lista.</nota>
+  </producto>
+
+  <producto id="P003" categoria="Puertas">
+    <nombre>Puerta de polimetal color roble brasileño</nombre>
+    <material>Polimetal, color roble brasileño</material>
+    <precio moneda="DOP" unidad="por puerta">16000</precio>
+    <medidas unidad="cm">
+      <medida>70</medida>
+      <medida>75</medida>
+      <medida>80</medida>
+      <medida>85</medida>
+      <medida>90</medida>
+      <medida>95</medida>
+      <medida>100</medida>
+    </medidas>
+    <descripcion>Puerta de polimetal premium con acabado roble brasileño, de apariencia elegante y gran durabilidad. Precio sin instalación.</descripcion>
+    <nota>Disponible en cualquiera de las medidas de la lista.</nota>
+  </producto>
+
+  <producto id="V001" categoria="Ventanas">
+    <nombre>Ventana tradicional</nombre>
+    <material>Aluminio y cristal</material>
+    <precio moneda="DOP" unidad="mínimo 14 pies">4900</precio>
+    <medidas unidad="pies">
+      <medida>Mínimo de venta: 14 pies</medida>
+    </medidas>
+    <descripcion>Ventana tradicional de aluminio con cristal, la opción más común y económica. Pie adicional a RD$350.</descripcion>
+    <nota>El mínimo de venta es de 14 pies, aunque la ventana mida menos. Se fabrica a la medida que el cliente necesite.</nota>
+  </producto>
+
+  <producto id="V002" categoria="Ventanas">
+    <nombre>Ventana P65</nombre>
+    <material>Aluminio P65 y cristal</material>
+    <precio moneda="DOP" unidad="mínimo 14 pies">5880</precio>
+    <medidas unidad="pies">
+      <medida>Mínimo de venta: 14 pies</medida>
+    </medidas>
+    <descripcion>Ventana con perfil P65, más robusta que la tradicional y con mejor sellado. Pie adicional a RD$420.</descripcion>
+    <nota>El mínimo de venta es de 14 pies, aunque la ventana mida menos. Se fabrica a la medida que el cliente necesite.</nota>
+  </producto>
+
+  <producto id="V003" categoria="Ventanas">
+    <nombre>Ventana P95</nombre>
+    <material>Aluminio P95 y cristal</material>
+    <precio moneda="DOP" unidad="mínimo 14 pies">6300</precio>
+    <medidas unidad="pies">
+      <medida>Mínimo de venta: 14 pies</medida>
+    </medidas>
+    <descripcion>Ventana con perfil P95, la más resistente de la línea, ideal para grandes aberturas. Pie adicional a RD$450.</descripcion>
+    <nota>El mínimo de venta es de 14 pies, aunque la ventana mida menos. Se fabrica a la medida que el cliente necesite.</nota>
+  </producto>
+
+  <producto id="S001" categoria="Persianas">
+    <nombre>Persiana de aluminio</nombre>
+    <material>Aluminio</material>
+    <precio moneda="DOP" unidad="mínimo 10 pies">2900</precio>
+    <medidas unidad="pies">
+      <medida>Mínimo de venta: 10 pies</medida>
+    </medidas>
+    <descripcion>Persiana de aluminio ligera y duradera, perfecta para ventilación y privacidad. Precio por pie aproximado de RD$290.</descripcion>
+    <nota>El mínimo de venta es de 10 pies. Se fabrica a la medida que el cliente necesite.</nota>
+  </producto>
+
+  <producto id="G001" categoria="Gabinetes">
+    <nombre>Gabinete flotante blanco de 3 puertas con cristal azul</nombre>
+    <material>Color blanco con cristal azul</material>
+    <precio moneda="DOP" unidad="3 puertas">15000</precio>
+    <medidas unidad="pulgadas">
+      <medida>Mínimo 17 pulgadas por puerta</medida>
+    </medidas>
+    <descripcion>Gabinete flotante fijado a la pared, en color blanco con cristales azules. RD$5,000 por puerta como precio mínimo.</descripcion>
+    <nota>Se fabrica a la medida y forma de su cocina. Puede ser el modelo simple de 3 puertas o adaptarse a la estructura de su espacio. El precio varía según color y medida.</nota>
+  </producto>
+
+  <producto id="G002" categoria="Gabinetes">
+    <nombre>Gabinete flotante caoba de 5 puertas con cristal negro</nombre>
+    <material>Color caoba con cristal negro</material>
+    <precio moneda="DOP" unidad="5 puertas">25000</precio>
+    <medidas unidad="pulgadas">
+      <medida>Mínimo 17 pulgadas por puerta</medida>
+    </medidas>
+    <descripcion>Gabinete flotante fijado a la pared, en color caoba con cristales negros. RD$5,000 por puerta como precio mínimo.</descripcion>
+    <nota>Se fabrica a la medida y forma de su cocina. Puede ser el modelo simple de 5 puertas o adaptarse a la estructura de su espacio. El precio varía según color y medida.</nota>
+  </producto>
+
+  <producto id="G003" categoria="Gabinetes">
+    <nombre>Pantry de piso blanco de 3 puertas</nombre>
+    <material>Color blanco</material>
+    <precio moneda="DOP" unidad="3 puertas">9000</precio>
+    <medidas unidad="pulgadas">
+      <medida>Mínimo 17 pulgadas por puerta</medida>
+    </medidas>
+    <descripcion>Gabinete de piso tipo pantry en color blanco, combina con el gabinete flotante. RD$3,000 por puerta.</descripcion>
+    <nota>Se fabrica a la medida y forma de su cocina. Puede ser el modelo simple de 3 puertas o adaptarse a la estructura de su espacio.</nota>
+  </producto>
+
+  <producto id="G004" categoria="Gabinetes">
+    <nombre>Pantry de piso caoba de 5 puertas con cristales negros</nombre>
+    <material>Color caoba con cristales negros</material>
+    <precio moneda="DOP" unidad="5 puertas">15000</precio>
+    <medidas unidad="pulgadas">
+      <medida>Mínimo 17 pulgadas por puerta</medida>
+    </medidas>
+    <descripcion>Gabinete de piso tipo pantry en color caoba con cristales negros, combina con el gabinete flotante. RD$3,000 por puerta.</descripcion>
+    <nota>Se fabrica a la medida y forma de su cocina. Puede ser el modelo simple de 5 puertas o adaptarse a la estructura de su espacio.</nota>
+  </producto>
+
+  <producto id="G005" categoria="Gabinetes">
+    <nombre>Mueble de baño de 1 puerta con espejo</nombre>
+    <material>Con espejo</material>
+    <precio moneda="DOP" unidad="1 puerta">7500</precio>
+    <medidas unidad="pulgadas">
+      <medida>Mínimo 17 pulgadas por puerta</medida>
+    </medidas>
+    <descripcion>Mueble de baño compacto de una puerta con espejo incluido. RD$7,500 por puerta.</descripcion>
+    <nota>Se fabrica a la medida de su baño. El precio varía según color y medida.</nota>
+  </producto>
+
+</catalogo>
